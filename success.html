@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Withdrawal Successful</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background-color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Success Icon Container with Confetti */
+        .success-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Confetti particles */
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        .confetti-1 {
+            background-color: #22c55e;
+            top: 10%;
+            left: 50%;
+            animation: popOut 0.6s ease-out 0.3s forwards;
+        }
+
+        .confetti-2 {
+            background-color: #86efac;
+            top: 20%;
+            right: 15%;
+            width: 6px;
+            height: 6px;
+            animation: popOut 0.6s ease-out 0.4s forwards;
+        }
+
+        .confetti-3 {
+            background-color: #4ade80;
+            top: 15%;
+            left: 20%;
+            width: 10px;
+            height: 10px;
+            animation: popOut 0.6s ease-out 0.35s forwards;
+        }
+
+        .confetti-4 {
+            background-color: #22c55e;
+            top: 5%;
+            left: 30%;
+            width: 5px;
+            height: 5px;
+            animation: popOut 0.6s ease-out 0.45s forwards;
+        }
+
+        .confetti-5 {
+            background-color: #bbf7d0;
+            top: 25%;
+            right: 25%;
+            width: 7px;
+            height: 7px;
+            animation: popOut 0.6s ease-out 0.5s forwards;
+        }
+
+        .confetti-6 {
+            background-color: #16a34a;
+            top: 8%;
+            right: 35%;
+            width: 6px;
+            height: 6px;
+            animation: popOut 0.6s ease-out 0.4s forwards;
+        }
+
+        .confetti-7 {
+            background-color: #86efac;
+            top: 18%;
+            left: 10%;
+            width: 5px;
+            height: 5px;
+            animation: popOut 0.6s ease-out 0.55s forwards;
+        }
+
+        .confetti-8 {
+            background-color: #22c55e;
+            top: 12%;
+            right: 10%;
+            width: 8px;
+            height: 8px;
+            animation: popOut 0.6s ease-out 0.3s forwards;
+        }
+
+        /* Star confetti */
+        .star {
+            position: absolute;
+            color: #fbbf24;
+            font-size: 12px;
+            opacity: 0;
+        }
+
+        .star-1 {
+            top: 5%;
+            left: 40%;
+            animation: popOutStar 0.6s ease-out 0.35s forwards;
+        }
+
+        .star-2 {
+            top: 20%;
+            right: 5%;
+            font-size: 10px;
+            animation: popOutStar 0.6s ease-out 0.45s forwards;
+        }
+
+        .star-3 {
+            top: 15%;
+            left: 5%;
+            font-size: 8px;
+            animation: popOutStar 0.6s ease-out 0.5s forwards;
+        }
+
+        .star-4 {
+            top: 8%;
+            right: 20%;
+            font-size: 9px;
+            animation: popOutStar 0.6s ease-out 0.4s forwards;
+        }
+
+        @keyframes popOut {
+            0% {
+                transform: translate(0, 0) scale(0);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(1);
+                opacity: 0;
+            }
+        }
+
+        @keyframes popOutStar {
+            0% {
+                transform: translate(0, 0) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(1) rotate(180deg);
+                opacity: 0;
+            }
+        }
+
+        /* Success Checkmark */
+        .success-icon {
+            width: 70px;
+            height: 70px;
+            background-color: #22c55e;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 10;
+            animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 20px rgba(34, 197, 94, 0.4);
+        }
+
+        @keyframes scaleIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .success-icon svg {
+            width: 35px;
+            height: 35px;
+            fill: #ffffff;
+            animation: checkmarkIn 0.4s ease 0.2s both;
+        }
+
+        @keyframes checkmarkIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Title */
+        .title {
+            font-size: 28px;
+            font-weight: 600;
+            color: #22c55e;
+            margin-bottom: 15px;
+        }
+
+        /* Subtitle */
+        .subtitle {
+            font-size: 16px;
+            color: #374151;
+            margin-bottom: 10px;
+        }
+
+        /* Amount */
+        .amount {
+            font-size: 42px;
+            font-weight: 700;
+            color: #22c55e;
+            margin-bottom: 40px;
+            letter-spacing: -1px;
+        }
+
+        /* Return Button */
+        .return-btn {
+            width: 100%;
+            max-width: 280px;
+            padding: 18px 30px;
+            background-color: #16a34a;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(22, 163, 74, 0.3);
+        }
+
+        .return-btn:hover {
+            background-color: #15803d;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(22, 163, 74, 0.4);
+        }
+
+        .return-btn:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Success Icon with Confetti -->
+        <div class="success-container">
+            <!-- Confetti particles -->
+            <div class="confetti confetti-1" style="--tx: -30px; --ty: -40px;"></div>
+            <div class="confetti confetti-2" style="--tx: 40px; --ty: -30px;"></div>
+            <div class="confetti confetti-3" style="--tx: -40px; --ty: -20px;"></div>
+            <div class="confetti confetti-4" style="--tx: -20px; --ty: -50px;"></div>
+            <div class="confetti confetti-5" style="--tx: 30px; --ty: -35px;"></div>
+            <div class="confetti confetti-6" style="--tx: 50px; --ty: -25px;"></div>
+            <div class="confetti confetti-7" style="--tx: -50px; --ty: -30px;"></div>
+            <div class="confetti confetti-8" style="--tx: 35px; --ty: -45px;"></div>
+            
+            <!-- Stars -->
+            <div class="star star-1" style="--tx: -25px; --ty: -35px;">★</div>
+            <div class="star star-2" style="--tx: 45px; --ty: -25px;">★</div>
+            <div class="star star-3" style="--tx: -45px; --ty: -20px;">★</div>
+            <div class="star star-4" style="--tx: 25px; --ty: -40px;">★</div>
+            
+            <!-- Main Checkmark -->
+            <div class="success-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Title -->
+        <h1 class="title">Withdrawal Successful</h1>
+
+        <!-- Subtitle -->
+        <p class="subtitle">You have successfully withdrawn:</p>
+
+        <!-- Amount -->
+        <div class="amount">₦86,000</div>
+
+        <!-- Return Button -->
+        <button class="return-btn" onclick="returnToDashboard()">Return to Dashboard</button>
+    </div>
+
+    <script>
+        function returnToDashboard() {
+            window.location.href = 'dashboard.html';
+        }
+
+        // Re-trigger confetti animation on page load
+        window.addEventListener('load', () => {
+            const confettiElements = document.querySelectorAll('.confetti, .star');
+            confettiElements.forEach(el => {
+                el.style.animation = 'none';
+                el.offsetHeight; // Trigger reflow
+                el.style.animation = null;
+            });
+        });
+    </script>
+</body>
+</html>
